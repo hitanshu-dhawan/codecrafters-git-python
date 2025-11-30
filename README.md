@@ -1,59 +1,71 @@
-[![progress-banner](https://backend.codecrafters.io/progress/git/fd33bf17-befc-4f32-8823-d261228796fa)](https://app.codecrafters.io/users/codecrafters-bot?r=2qF)
+# Build Your Own Git (Python)
 
-This is a starting point for Python solutions to the
-["Build Your Own Git" Challenge](https://codecrafters.io/challenges/git).
+This project is a custom implementation of the Git version control system, created as part of the CodeCrafters "Build Your Own Git" challenge. It's written in Python and aims to replicate some of the core functionalities of Git from scratch.
 
-In this challenge, you'll build a small Git implementation that's capable of
-initializing a repository, creating commits and cloning a public repository.
-Along the way we'll learn about the `.git` directory, Git objects (blobs,
-commits, trees etc.), Git's transfer protocols and more.
+## Description
 
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
+This program provides a simplified version of Git, capable of initializing a repository, managing objects (blobs, trees, commits), and inspecting the repository's state. It is a command-line tool that mimics the behavior of native Git commands.
 
-# Passing the first stage
+## Features
 
-The entry point for your Git implementation is in `app/main.py`. Study and
-uncomment the relevant code, and push your changes to pass the first stage:
+The following Git commands have been implemented:
 
-```sh
-git commit -am "pass 1st stage" # any msg
-git push origin master
+-   `init`: Creates an empty Git repository in the current directory. This includes the `.git` directory structure with `objects`, `refs`, and the `HEAD` file.
+-   `cat-file`: Provides content, type, or size information for repository objects.
+-   `hash-object`: Computes an object's SHA-1 hash and can optionally write it to the object database.
+-   `ls-tree`: Lists the contents of a tree object, showing file modes, types, SHAs, and names.
+-   `write-tree`: Creates a tree object from the current state of the working directory.
+-   `commit-tree`: Creates a new commit object from a given tree and parent commit.
+-   `clone`: A placeholder for the clone functionality.
+
+## How to Run
+
+### Prerequisites
+
+-   Python 3.x
+
+### Execution
+
+The program is executed through the `your_program.sh` script. The first argument to the script is the Git command, followed by any arguments for that command.
+
+```bash
+./your_program.sh <command> [args...]
 ```
 
-That's all!
+### Examples
 
-# Stage 2 & beyond
+**Initialize a new repository:**
 
-Note: This section is for stages 2 and beyond.
-
-1. Ensure you have `python (3.13)` installed locally
-1. Run `./your_program.sh` to run your Git implementation, which is implemented
-   in `app/main.py`.
-1. Commit your changes and run `git push origin master` to submit your solution
-   to CodeCrafters. Test output will be streamed to your terminal.
-
-# Testing locally
-
-The `your_program.sh` script is expected to operate on the `.git` folder inside
-the current working directory. If you're running this inside the root of this
-repository, you might end up accidentally damaging your repository's `.git`
-folder.
-
-We suggest executing `your_program.sh` in a different folder when testing
-locally. For example:
-
-```sh
-mkdir -p /tmp/testing && cd /tmp/testing
-/path/to/your/repo/your_program.sh init
+```bash
+./your_program.sh init
 ```
 
-To make this easier to type out, you could add a
-[shell alias](https://shapeshed.com/unix-alias/):
+**Create a blob object from a file:**
 
-```sh
-alias mygit=/path/to/your/repo/your_program.sh
-
-mkdir -p /tmp/testing && cd /tmp/testing
-mygit init
+```bash
+echo "hello world" > file.txt
+./your_program.sh hash-object -w file.txt
+# This will output the SHA-1 hash of the new blob object
 ```
+
+**Inspect an object's content:**
+
+```bash
+# Replace <object_sha> with the hash from the previous command
+./your_program.sh cat-file -p <object_sha>
+```
+
+**List the contents of a tree:**
+```bash
+# First, create a tree
+TREE_SHA=$(./your_program.sh write-tree)
+
+# Then, list its contents
+./your_program.sh ls-tree --name-only $TREE_SHA
+```
+
+## Project Structure
+
+-   `app/main.py`: The main Python script containing the logic for all implemented Git commands.
+-   `your_program.sh`: The entry point script used to execute the program.
+-   `.git/`: The directory where Git repository data is stored (created by the `init` command).
